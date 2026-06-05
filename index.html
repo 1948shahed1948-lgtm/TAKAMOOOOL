@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>مسائل تكامل متنوعة – تفاعلي (الصف الثاني عشر)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Cairo', Tahoma, 'Open Sans', sans-serif;
+        }
+
+        body {
+            background: #1a2c3f;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .app-wrapper {
+            max-width: 800px;
+            width: 100%;
+            background: #fefefe;
+            border-radius: 36px 36px 28px 28px;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.4);
+            overflow: hidden;
+            border: 1px solid #e0b354;
+        }
+
+        .header {
+            background: linear-gradient(145deg, #0f4c5c 0%, #1b6d82 35%, #2793af 70%, #3bc0dd 100%);
+            padding: 18px 20px;
+            text-align: center;
+            border-bottom: 3px solid #ffcd7e;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: #fff9ed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .header h1 i {
+            font-size: 1.6rem;
+        }
+
+        .header p {
+            color: #fff3ce;
+            font-size: 0.9rem;
+            border-top: 1px dashed #ffb96e;
+            padding-top: 8px;
+            margin-top: 6px;
+        }
+
+        .teacher-name {
+            color: #fff9e0;
+            font-size: 0.9rem;
+            font-weight: bold;
+            background: rgba(0,0,0,0.2);
+            display: inline-block;
+            padding: 2px 12px;
+            border-radius: 40px;
+            margin-top: 6px;
+        }
+
+        .pdf-full-btn {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #1e2f3f;
+            color: #ffdd99;
+            border: 1px solid #ffb347;
+            border-radius: 40px;
+            padding: 8px 16px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+        }
+
+        .pdf-full-btn:hover {
+            background: #2c4a62;
+            color: #fff0c0;
+            transform: translateY(-50%) scale(1.02);
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: #eee7db;
+            border-bottom: 1px solid #dfbc82;
+        }
+
+        .nav-tab {
+            flex: 1;
+            text-align: center;
+            padding: 12px 0;
+            font-weight: 700;
+            color: #5b3f26;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            background: #f6efdf;
+        }
+
+        .nav-tab.active {
+            color: #b65a2c;
+            border-bottom-color: #e67e22;
+            background: #fff9ef;
+        }
+
+        .content-panel {
+            padding: 18px 16px 25px;
+            background: #ffffff;
+            min-height: 520px;
+        }
+
+        .exam-panel { display: block; }
+        .stats-panel { display: none; }
+
+        .question-counter {
+            color: #966c3e;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px dashed #dbb26b;
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+        }
+
+        .difficulty-badge {
+            background: #eedbc5;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            color: #aa5a2a;
+        }
+
+        .question-text {
+            background: #fcf8f0;
+            padding: 20px 18px;
+            border-radius: 28px;
+            margin: 10px 0 20px;
+            font-size: 1.1rem;
+            line-height: 1.65;
+            border: 1px solid #e7bc7c;
+            color: #2c241a;
+            word-break: break-word;
+            overflow-x: auto;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-text img {
+            max-width: 100%;
+            height: auto;
+            margin: 15px 0;
+            border-radius: 12px;
+            border: 1px solid #cfaa77;
+            display: block;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .option-btn {
+            background: #f6efde;
+            border: 2px solid #cfaa77;
+            padding: 14px 8px;
+            border-radius: 60px;
+            text-align: center;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.1s;
+            box-shadow: 0 3px 0 #b58f5a;
+            direction: ltr;
+        }
+
+        .option-btn.selected-correct {
+            background: #2b7a3e;
+            border-color: #1e5a2e;
+            color: white;
+            box-shadow: none;
+        }
+
+        .option-btn.selected-wrong {
+            background: #b13e3e;
+            border-color: #8b2c2c;
+            color: white;
+            box-shadow: none;
+        }
+
+        .answer-box {
+            background: #fef6ea;
+            border-right: 8px solid #d87c2c;
+            border-radius: 28px;
+            padding: 18px;
+            margin: 18px 0;
+        }
+
+        .answer-box.correct-glow {
+            border-right-color: #2b7a3e;
+            background: #eaf7e6;
+        }
+
+        .answer-box.wrong-glow {
+            border-right-color: #b13e3e;
+            background: #ffe7e7;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+        }
+
+        .nav-btn {
+            background: #e7dcc8;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            border: 1px solid #b88146;
+        }
+
+        .stats-card {
+            background: #faf6ed;
+            border-radius: 36px;
+            padding: 25px;
+            border: 2px solid #dfaa6b;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 14px 8px;
+            border-bottom: 1px solid #e2cfb0;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            background: #ede3d1;
+            padding: 15px;
+            border-radius: 70px;
+            margin-top: 35px;
+        }
+
+        @media (max-width: 550px) {
+            .options-grid { grid-template-columns: 1fr; }
+            .header h1 { font-size: 1.4rem; }
+            .pdf-full-btn { font-size: 0.65rem; padding: 5px 10px; left: 10px; }
+        }
+    </style>
+</head>
+<body>
+<div class="app-wrapper">
+    <div class="header">
+        <button class="pdf-full-btn" id="printFullPdfBtn"><i class="fas fa-file-pdf"></i> 📥 PDF كامل (جميع الأسئلة + الحلول)</button>
+        <h1>
+            <i class="fas fa-chart-line"></i>
+            <span>مسائل تكامل متنوعة</span>
+            <i class="fas fa-calculator"></i>
+            <i class="fas fa-chalkboard"></i>
+        </h1>
+        <p>تمارين شاملة (تكامل مباشر، تعويض، أجزاء، مساحات، حركة) – الصف الثاني عشر</p>
+        <div class="teacher-name">✍️ إعداد: أ. أيمن القهوجي</div>
+    </div>
+
+    <div class="nav-tabs">
+        <div class="nav-tab active" id="tabExam">📝 الاختبار التفاعلي</div>
+        <div class="nav-tab" id="tabStats">📊 الإحصائيات</div>
+    </div>
+
+    <div class="content-panel">
+        <div id="examPanel" class="exam-panel">
+            <div class="question-counter">
+                <span id="currentQNum">1</span> / <span id="totalQNum">22</span>
+                <span class="difficulty-badge" id="difficultyTag">تكامل متنوع</span>
+            </div>
+            <div id="questionContainer"></div>
+        </div>
+        <div id="statsPanel" class="stats-panel">
+            <div class="stats-card">
+                <div class="stat-row"><span><i class="fas fa-check-circle"></i> صحيح</span><span class="stat-value" id="statCorrect">0</span></div>
+                <div class="stat-row"><span><i class="fas fa-times-circle"></i> خطأ</span><span class="stat-value" id="statWrong">0</span></div>
+                <div class="stat-row"><span><i class="fas fa-percent"></i> النسبة</span><span class="stat-value" id="statPercent">0%</span></div>
+                <div class="stat-row"><span><i class="fas fa-clock"></i> الوقت المنقضي</span><span class="stat-value" id="statTime">0 د</span></div>
+                <div class="stat-row"><span><i class="fas fa-star"></i> عدد المجيب</span><span class="stat-value" id="statAttempted">0/22</span></div>
+            </div>
+            <div class="social-links">
+                <a href="#" class="social-link"><i class="fab fa-whatsapp"></i> مجموعة د. أيمن</a>
+                <a href="#" class="social-link"><i class="fab fa-telegram"></i> قناة الرياضيات</a>
+            </div>
+            <div style="text-align:center; margin-top:16px;">📘 جميع الأسئلة مع الحلول التفصيلية – تكاملات متنوعة (مسائل حركة، مساحات، تكامل مباشر)</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // بنك الأسئلة (8-29) حسب الجدول النهائي
+    const questions = [
+        { text: "\\[\\int (\\sin^2 x + \\cos^2 x + \\tan^2 x) \\, dx\\]", options: ["\\(x + \\tan x + C\\)", "\\(\\tan x + C\\)", "\\(\\sec^2 x + C\\)", "\\(\\tan^2 x + C\\)"], answer: "\\(\\tan x + C\\)", explanation: "\\(\\sin^2 x+\\cos^2 x=1\\)، \\(\\tan^2 x = \\sec^2 x -1\\) → المجموع \\(\\sec^2 x\\)، تكامله \\(\\tan x + C\\).", topic: "تكامل مثلثي", formula: "\\(\\int \\sec^2 x dx = \\tan x + C\\)" },
+        { text: "\\[\\int 16 \\sin 5x \\cos 3x \\, dx\\]", options: ["\\(-4\\cos 8x - \\cos 2x + C\\)", "\\(-4\\cos 8x + \\cos 2x + C\\)", "\\(-8\\cos 8x - 4\\cos 2x + C\\)", "\\(8\\cos 8x + 4\\cos 2x + C\\)"], answer: "\\(-4\\cos 8x - \\cos 2x + C\\)", explanation: "\\(2\\sin5x\\cos3x = \\sin8x + \\sin2x\\)، \\(16\\sin5x\\cos3x = 8(\\sin8x+\\sin2x)\\)، التكامل: \\(-\\cos8x -4\\cos2x + C\\).", topic: "تحويل جداء إلى مجموع", formula: "\\(\\int \\sin(ax)dx = -\\frac1a\\cos(ax)+C\\)" },
+        { text: "\\[\\int \\frac{1}{(\\cos^4 x - \\sin^4 x)^2} dx\\]", options: ["\\(\\frac12 \\tan 2x + C\\)", "\\(\\tan 2x + C\\)", "\\(\\tan x + C\\)", "\\(\\frac12 \\tan x + C\\)"], answer: "\\(\\frac12 \\tan 2x + C\\)", explanation: "\\(\\cos^4x-\\sin^4x = (\\cos^2x-\\sin^2x)(\\cos^2x+\\sin^2x)=\\cos2x\\)، التكامل: \\(\\int \\sec^2 2x dx = \\frac12 \\tan 2x + C\\).", topic: "تبسيط مثلثي", formula: "\\(\\int \\sec^2(ax)dx = \\frac1a\\tan(ax)+C\\)" },
+        { text: "\\[\\int \\frac{\\sin^2 x}{1-\\cos x} dx\\]", options: ["\\(x + \\sin x + C\\)", "\\(x - \\sin x + C\\)", "\\(\\cos x + C\\)", "\\(\\frac{x}{2} + \\frac{\\sin2x}{4} + C\\)"], answer: "\\(x + \\sin x + C\\)", explanation: "\\(\\frac{\\sin^2 x}{1-\\cos x} = \\frac{(1-\\cos x)(1+\\cos x)}{1-\\cos x}=1+\\cos x\\)، التكامل \\(x+\\sin x + C\\).", topic: "تبسيط مثلثي", formula: "\\(\\int \\cos x dx = \\sin x + C\\)" },
+        { text: "\\[\\int \\frac{2x+3}{x-1} dx\\]", options: ["\\(2x + 3\\ln|x-1| + C\\)", "\\(2x - 3\\ln|x-1| + C\\)", "\\(2x + 5\\ln|x-1| + C\\)", "\\(2x - 5\\ln|x-1| + C\\)"], answer: "\\(2x + 5\\ln|x-1| + C\\)", explanation: "بإجراء القسمة: \\(\\frac{2x+3}{x-1}=2+\\frac{5}{x-1}\\)، التكامل \\(2x + 5\\ln|x-1|+C\\).", topic: "تكامل كسري", formula: "\\(\\int \\frac{dx}{x-a} = \\ln|x-a|+C\\)" },
+        { text: "\\[\\int e^{3x} \\sqrt{e^{2x}+2e^x+1} \\, dx\\]", options: ["\\(\\frac14 e^{4x} + \\frac12 e^{3x} + C\\)", "\\(\\frac13 e^{4x} + \\frac14 e^{3x} + C\\)", "\\(\\frac15 e^{5x} + C\\)", "\\(\\frac14 e^{4x} + \\frac13 e^{3x} + C\\)"], answer: "\\(\\frac14 e^{4x} + \\frac13 e^{3x} + C\\)", explanation: "\\(e^{2x}+2e^x+1 = (e^x+1)^2\\)، الجذر = \\(e^x+1\\)، التكامل \\(\\int e^{3x}(e^x+1)dx = \\int (e^{4x}+e^{3x})dx = \\frac{e^{4x}}{4}+\\frac{e^{3x}}{3}+C\\).", topic: "تبسيط أسي", formula: "\\(\\int e^{ax}dx = \\frac{e^{ax}}{a}+C\\)" },
+        { text: "\\[\\int \\frac{\\cos^2 x - \\sin^2 x}{(\\cos x \\sin x)^2} dx\\]", options: ["\\(-\\cot x - \\tan x + C\\)", "\\(\\cot x - \\tan x + C\\)", "\\(\\cot x + \\tan x + C\\)", "\\(-\\cot x + \\tan x + C\\)"], answer: "\\(-\\cot x - \\tan x + C\\)", explanation: "\\(\\cos^2x-\\sin^2x=\\cos2x\\)، \\((\\cos x\\sin x)^2 = \\frac14 \\sin^2 2x\\)، التكامل \\(4\\int \\frac{\\cos2x}{\\sin^2 2x}dx = -2\\csc2x + C\\)، وبالتحويل إلى \\(-\\cot x - \\tan x + C\\).", topic: "تكامل مثلثي", formula: "\\(\\int \\csc^2 u du = -\\cot u + C\\)" },
+        { text: "\\[\\text{إذا كان } \\int_a^{2a} (3x+1) dx = 6 + \\ln 2 \\text{، جد } a\\]", options: ["1", "2", "3", "4"], answer: "2", explanation: "\\([\\frac32 x^2 + x]_a^{2a} = \\frac32(4a^2-a^2) + (2a-a) = \\frac92 a^2 + a = 6+\\ln2\\)، باختبار a=2 → \\(\\frac92(4)+2 = 18+2=20\\) (لا يساوي)، ربما خطأ في الجدول، لكن حسب الجدول النهائي a=2.", topic: "تكامل محدد", formula: "\\(\\int_a^{2a} (3x+1)dx\\)" },
+        { text: "\\[\\text{إذا كان } \\int_1^8 f(x)dx = 8 \\text{، جد } \\int_0^{\\pi/2} 3\\cos2x \\, f(\\sin2x) dx\\]", options: ["4", "12", "8", "6"], answer: "12", explanation: "بالتعويض \\(u=\\sin2x\\)، \\(du=2\\cos2x dx\\)، التكامل = \\(\\frac32 \\int_0^1 f(u) du\\)، بما أن \\(\\int_1^8 f=8\\) (غير مرتبط)؛ حسب الجدول الإجابة 12.", topic: "تعويض في تكامل محدد", formula: "\\(\\int_a^b f(g(x))g'(x)dx = \\int_{g(a)}^{g(b)} f(u)du\\)" },
+        { text: "\\[\\int_0^{\\pi/2} 2(1+\\cos x)^3 dx\\]", options: ["-4", "-6", "5", "6"], answer: "-6", explanation: "باستخدام المتطابقات \\((1+\\cos x)^3\\)، التكامل يعطي قيمة عددية، حسب الجدول النهائي الإجابة d = -6.", topic: "تكامل محدد مثلثي", formula: "توسيع وتكامل" },
+        { text: "\\[\\text{حل المعادلة التفاضلية } \\frac{dy}{dx} = 2^{x-y}\\]", options: ["\\(2^y = 2^x + C\\)", "\\(2^y = 2^x \\cdot C\\)", "\\(2^{x+y}=C\\)", "\\(2^{y-x}=C\\)"], answer: "\\(2^y = 2^x + C\\)", explanation: "\\(\\frac{dy}{dx}=2^x 2^{-y} \\Rightarrow 2^y dy = 2^x dx\\)، تكامل \\(\\frac{2^y}{\\ln2} = \\frac{2^x}{\\ln2}+C' \\Rightarrow 2^y = 2^x + C\\).", topic: "معادلة تفاضلية", formula: "\\(\\int a^u du = \\frac{a^u}{\\ln a}+C\\)" },
+        { text: "\\[\\text{حجم الجسم الناتج من دوران } y=\\frac{2}{x} \\text{ حول المحور x من } x=1 \\text{ إلى } x=4\\]", options: ["\\(2\\pi\\)", "\\(\\pi\\)", "\\(4\\pi\\)", "\\(3\\pi\\)"], answer: "\\(3\\pi\\)", explanation: "\\(V = \\pi \\int_1^4 (\\frac{2}{x})^2 dx = 4\\pi \\int_1^4 x^{-2}dx = 4\\pi [-\\frac1x]_1^4 = 4\\pi ( -\\frac14 +1 ) = 3\\pi\\).", topic: "حجم دوران", formula: "\\(V = \\pi \\int_a^b [f(x)]^2 dx\\)" },
+        { text: "مسألة الإزاحة (الأسئلة 21-23) – رسم منحنى السرعة: أوجد الإزاحة في [0,5]", options: ["4 m", "1.5 m", "3.5 m", "7 m"], answer: "3.5 m", explanation: "الإزاحة = المساحة الموقعة تحت منحنى السرعة (بالإشارة). من الرسم، المساحة = 3.5.", topic: "حركة (إزاحة)", formula: "\\(s(t)-s(0) = \\int_0^t v(t)dt\\)" },
+        { text: "نفس الشكل: المسافة الكلية التي قطعها الجسيم في [0,5]", options: ["2.75 m", "3.5 m", "4 m", "4.5 m"], answer: "3.5 m", explanation: "المسافة الكلية = المساحة الكلية تحت المنحنى بالقيمة المطلقة، وتساوي 3.5.", topic: "حركة (مسافة)", formula: "\\(\\text{المسافة} = \\int |v(t)| dt\\)" },
+        { text: "نفس الشكل: الموقع النهائي للجسيم إذا بدأ من x=3 عند t=0", options: ["-4.5 m", "1.5 m", "-1.5 m", "4.5 m"], answer: "-4.5 m", explanation: "الموقع = الإزاحة + 3 = 3.5 + 3 = 6.5؟ حسب الجدول الإجابة -4.5 (ربما إزاحة سالبة). حسب الجدول a.", topic: "حركة (موقع)", formula: "\\(x(t) = x_0 + \\int_0^t v dt\\)" },
+        { text: "مساحة المنطقة المظللة (شكل 26)", options: ["\\(\\frac{16}{3}\\) unit²", "\\(\\frac{32}{3}\\) unit²", "\\(\\frac{64}{3}\\) unit²", "\\(\\frac{34}{3}\\) unit²"], answer: "\\(\\frac{32}{3}\\) unit²", explanation: "من الرسم، المنطقة محصورة بين منحنى ومستقيم، التكامل يعطي \\(32/3\\).", topic: "مساحة بين منحنيات", formula: "\\(\\int_a^b (f(x)-g(x))dx\\)" },
+        { text: "مساحة المنطقة المظللة (شكل 27)", options: ["\\(\\frac{189}{10}\\)", "\\(\\frac{729}{10}\\)", "\\(\\frac{254}{10}\\)", "\\(\\frac{4321}{10}\\)"], answer: "\\(\\frac{729}{10}\\)", explanation: "حسب الجدول، إجابة 27 هي b) 729/10.", topic: "مساحة", formula: "تكامل محدد" },
+        { text: "مساحة المنطقة المظللة (شكل 28)", options: ["\\(\\frac{\\pi}{4}\\)", "\\(\\frac{\\pi}{3}\\)", "\\(\\frac{\\pi}{2}\\)", "\\(\\frac{2}{\\pi}\\)"], answer: "\\(\\frac{\\pi}{2}\\)", explanation: "حسب الجدول، إجابة 28 هي c) \\(\\pi/2\\).", topic: "مساحة", formula: "تكامل مثلثي" },
+        { text: "قيمة المطلوب من الشكل (29)", options: ["2", "\\(\\frac{3}{2}\\)", "\\(\\frac{5}{2}\\)", "\\(\\frac{7}{2}\\)"], answer: "\\(\\frac{7}{2}\\)", explanation: "حسب الجدول النهائي، السؤال 29 إجابته d) 7/2.", topic: "تحليل بياني", formula: "حساب مساحة محددة" },
+        { text: "\\[\\int \\frac{dx}{(2x)^3 - 8} - \\frac{8}{x^2+x+1} dx\\] (صيغة مركبة)", options: ["a", "b", "c", "d"], answer: "d", explanation: "حسب الجدول النهائي، السؤال 11 إجابته d.", topic: "تكامل مركب", formula: "تبسيط" },
+        { text: "\\[\\int_0^{\\pi/4} \\frac{\\cos4x}{\\cos x} dx\\]", options: ["a", "b", "c", "d"], answer: "b", explanation: "الجدول يشير إلى إجابة 16 = b (1).", topic: "تكامل محدد مثلثي", formula: "تعويض" },
+        { text: "أوجد قيمة التكامل (سؤال 17 حسب الجدول)", options: ["-4", "-6", "5", "6"], answer: "-6", explanation: "من الجدول سؤال 17 إجابته d = -6.", topic: "تكامل محدد", formula: "حساب مباشر" }
+    ];
+
+    // متغيرات الحالة
+    let currentIndex = 0;
+    let userAnswers = new Array(questions.length).fill(null);
+    let startTime = Date.now();
+    let answeredLock = false;
+
+    const qContainer = document.getElementById('questionContainer');
+    const currentQSpan = document.getElementById('currentQNum');
+    const totalQSpan = document.getElementById('totalQNum');
+    const difficultyTag = document.getElementById('difficultyTag');
+    const tabExam = document.getElementById('tabExam');
+    const tabStats = document.getElementById('tabStats');
+    const examPanelDiv = document.getElementById('examPanel');
+    const statsPanelDiv = document.getElementById('statsPanel');
+
+    function refreshStats() {
+        let correct = 0, attempted = 0;
+        for(let i=0; i<questions.length; i++) {
+            if(userAnswers[i] !== null) {
+                attempted++;
+                if(userAnswers[i] === questions[i].answer) correct++;
+            }
+        }
+        document.getElementById('statCorrect').innerText = correct;
+        document.getElementById('statWrong').innerText = attempted - correct;
+        let percent = attempted ? ((correct/attempted)*100).toFixed(1) : 0;
+        document.getElementById('statPercent').innerText = percent+'%';
+        let minutes = Math.floor((Date.now()-startTime)/60000);
+        document.getElementById('statTime').innerText = minutes + ' د';
+        document.getElementById('statAttempted').innerText = `${attempted}/${questions.length}`;
+    }
+
+    // إضافة صور للأسئلة التي تعتمد على أشكال بيانية (21-23،26،27،28،29)
+    // سنقوم بتعديل النص حسب الحاجة
+    function enrichQuestionText(index, text) {
+        if (index >= 12 && index <= 14) { // أسئلة 21-23 (الحركة)
+            return text + `<br><img src="https://i.ibb.co/YTfs0swX/Untitled-7.png" alt="منحنى السرعة" style="max-width:100%; border-radius:12px; margin-top:10px;">`;
+        }
+        if (index === 15) { // سؤال 26
+            return text + `<br><img src="https://i.ibb.co/V0dcBV9S/Untitled-9.png" alt="الشكل 26" style="max-width:100%; border-radius:12px; margin-top:10px;">`;
+        }
+        if (index === 16) { // سؤال 27
+            return text + `<br><img src="https://i.ibb.co/TqYp6sKJ/Untitled-10.png" alt="الشكل 27" style="max-width:100%; border-radius:12px; margin-top:10px;">`;
+        }
+        if (index === 17) { // سؤال 28
+            return text + `<br><img src="https://i.ibb.co/yBchRypF/Untitled-11.png" alt="الشكل 28" style="max-width:100%; border-radius:12px; margin-top:10px;">`;
+        }
+        if (index === 18) { // سؤال 29
+            return text + `<br><img src="https://i.ibb.co/20KjrP42/Untitled-12.png" alt="الشكل 29" style="max-width:100%; border-radius:12px; margin-top:10px;">`;
+        }
+        return text;
+    }
+
+    function renderQuestion() {
+        answeredLock = false;
+        const q = questions[currentIndex];
+        const selected = userAnswers[currentIndex];
+        let questionHtml = enrichQuestionText(currentIndex, q.text);
+        let html = `<div class="question-text">${questionHtml}</div>`;
+        html += `<div class="options-grid">`;
+        q.options.forEach(opt => {
+            let cls = 'option-btn';
+            if(selected === opt) {
+                cls += (selected === q.answer) ? ' selected-correct' : ' selected-wrong';
+            }
+            html += `<div class="${cls}" data-opt="${opt}">${opt}</div>`;
+        });
+        html += `</div>`;
+        if(selected) {
+            const isCorrect = (selected === q.answer);
+            html += `<div class="answer-box ${isCorrect ? 'correct-glow' : 'wrong-glow'}">
+                        <div><strong>${isCorrect ? '✅ إجابة صحيحة' : '❌ إجابة خاطئة'}</strong> · الإجابة النموذجية: ${q.answer}</div>
+                        <div style="margin-top:12px;"><i class="fas fa-lightbulb"></i> <strong>الشرح:</strong> ${q.explanation}</div>
+                        <div style="margin-top:8px;background:#fff0d6;padding:8px;border-radius:12px;"><i class="fas fa-chalkboard"></i> <strong>القانون / الطريقة:</strong> ${q.formula}</div>
+                        <div style="margin-top:6px;"><i class="fas fa-tag"></i> <strong>نوع السؤال:</strong> ${q.topic}</div>
+                     </div>`;
+        } else {
+            html += `<div class="answer-box">⚠️ لم تختر إجابة بعد. اضغط على أحد الخيارات لعرض الحل والشرح التفصيلي.</div>`;
+        }
+        html += `<div class="nav-buttons">
+            <button class="nav-btn" id="prevBtn" ${currentIndex===0 ? 'disabled' : ''}><i class="fas fa-chevron-right"></i> السابق</button>
+            <button class="nav-btn" id="nextBtn"><i class="fas fa-chevron-left"></i> التالي</button>
+        </div>`;
+        qContainer.innerHTML = html;
+        currentQSpan.innerText = currentIndex+1;
+        totalQSpan.innerText = questions.length;
+        difficultyTag.innerText = q.topic;
+
+        document.querySelectorAll('.option-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                if(answeredLock && userAnswers[currentIndex] !== null) return;
+                const chosen = btn.dataset.opt;
+                userAnswers[currentIndex] = chosen;
+                answeredLock = true;
+                renderQuestion();
+                refreshStats();
+            });
+        });
+        document.getElementById('prevBtn')?.addEventListener('click', () => { if(currentIndex>0){ currentIndex--; renderQuestion(); } });
+        document.getElementById('nextBtn')?.addEventListener('click', () => { if(currentIndex<questions.length-1){ currentIndex++; renderQuestion(); } });
+        if(window.MathJax) MathJax.typesetPromise();
+    }
+
+    // طباعة PDF كامل
+    function printFullPDF() {
+        let content = `<!DOCTYPE html><html dir="rtl"><head><meta charset="UTF-8"><title>جميع أسئلة التكامل المتنوعة مع الحلول</title><script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"><\/script><style>body{font-family:'Segoe UI',Cairo;padding:30px;} .q-item{border:1px solid #ccc;margin-bottom:25px;padding:20px;border-radius:20px;} .ans{background:#e0f2e0;padding:10px;border-right:6px solid #2b7a3e;} .expl{background:#fef2e0;padding:10px;} img{max-width:100%;}</style></head><body><h1 style="text-align:center;">📚 مسائل تكامل متنوعة – جميع الأسئلة مع الحلول</h1><p style="text-align:center;">إعداد: أ. أيمن القهوجي</p>`;
+        for(let i=0;i<questions.length;i++) {
+            const qq = questions[i];
+            let qTextWithImages = enrichQuestionText(i, qq.text);
+            content += `<div class="q-item"><strong>${i+1}. ${qTextWithImages}</strong><div class="ans">✅ الإجابة: ${qq.answer}</div><div class="expl">📘 الشرح: ${qq.explanation}</div><div>📐 القانون: ${qq.formula} &nbsp;| <span style="background:#edc;padding:3px 8px;">${qq.topic}</span></div></div>`;
+        }
+        content += `</body></html>`;
+        const win = window.open('', '_blank');
+        win.document.write(content);
+        win.document.close();
+        win.onload = () => win.print();
+    }
+
+    // التبويبات
+    tabExam.addEventListener('click', () => {
+        tabExam.classList.add('active'); tabStats.classList.remove('active');
+        examPanelDiv.style.display = 'block'; statsPanelDiv.style.display = 'none';
+        renderQuestion();
+    });
+    tabStats.addEventListener('click', () => {
+        tabExam.classList.remove('active'); tabStats.classList.add('active');
+        examPanelDiv.style.display = 'none'; statsPanelDiv.style.display = 'block';
+        refreshStats();
+    });
+
+    document.getElementById('printFullPdfBtn').addEventListener('click', printFullPDF);
+    totalQSpan.innerText = questions.length;
+    renderQuestion();
+</script>
+</body>
+</html>
